@@ -1,6 +1,19 @@
 
 <?php
+session_start();
+header("Cache-Control: no-store, no-cache, must-revalidate, max-age=0");
+header("Pragma: no-cache");
 require_once "config/database.php";
+
+function duongDanAnhChiTiet($duongDan) {
+    $duongDan = trim((string)$duongDan);
+    if ($duongDan === '' || preg_match('/^https?:\/\//i', $duongDan)) {
+        return $duongDan;
+    }
+
+    $duongDan = ltrim($duongDan, '/');
+    return strpos($duongDan, 'images/') === 0 ? '../' . $duongDan : $duongDan;
+}
 
 // 1. Lấy mã sản phẩm từ URL
 $maSP = isset($_GET['masp']) ? (int)$_GET['masp'] : 0;
@@ -35,6 +48,21 @@ $sp = $stmt->fetch(PDO::FETCH_ASSOC);
 if (!$sp) {
     die("Không tìm thấy sản phẩm!");
 }
+
+$tenNguoiDung = 'Khách hàng';
+if (!empty($_SESSION['MaKH'])) {
+    $stmtHoTen = $conn->prepare("
+        SELECT HoTen
+        FROM KhachHang
+        WHERE MaKH = :makh
+    ");
+    $stmtHoTen->execute([':makh' => (int)$_SESSION['MaKH']]);
+    $hoTen = $stmtHoTen->fetchColumn();
+
+    if (is_string($hoTen) && trim($hoTen) !== '') {
+        $tenNguoiDung = trim($hoTen);
+    }
+}
 ?>
 
 <!DOCTYPE html>
@@ -66,7 +94,11 @@ if (!$sp) {
         <a href="trangchu.php">Trang chủ</a>
         <a href="sanpham.php">Sản phẩm</a>
         <a href="giohang.php">Giỏ hàng</a>
-        <a href="dangnhap.php">Đăng nhập</a>
+        <?php if (!empty($_SESSION['MaTK'])): ?>
+            <a href="dangxuat.php">Xin chào, <?= htmlspecialchars($tenNguoiDung) ?> - Đăng xuất</a>
+        <?php else: ?>
+            <a href="dangnhap.php">Đăng nhập</a>
+        <?php endif; ?>
     </div>
 </nav>
 
@@ -83,7 +115,7 @@ if (!$sp) {
             <?php if (!empty($sp['HinhAnh'])): ?>
 
                 <img
-                    src="<?php echo htmlspecialchars($sp['HinhAnh']); ?>"
+                    src="<?php echo htmlspecialchars(duongDanAnhChiTiet($sp['HinhAnh'])); ?>"
                     alt="<?php echo htmlspecialchars($sp['TenSP']); ?>"
                 >
 
@@ -196,8 +228,8 @@ if (!$sp) {
 
         <div class="footer-col">
             <h4>Thông tin liên hệ</h4>
-            <p>Điện thoại: 0123 456 789</p>
-            <p>Email: studystore@example.com</p>
+            <p>Điện thoại: 0358564323</p>
+            <p>Email: kimsarat0354399075@gmail.com</p>
             <p>Địa chỉ: Vĩnh Long, Việt Nam</p>
         </div>
 

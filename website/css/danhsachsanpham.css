@@ -8,8 +8,8 @@
 /* ---------- Nút bổ sung ---------- */
 .btn-block { width: 100%; }
 .btn-disabled {
-    color: #8a91a8;
-    background: #e6e9f3;
+    color: #7c8984;
+    background: #e9eee9;
     border-color: transparent;
     cursor: not-allowed;
 }
@@ -140,7 +140,7 @@
     border-radius: 999px;
     transition: background 0.15s;
 }
-.chip:hover { background: #dbe2fa; }
+.chip:hover { background: #d3ebe5; }
 .chip b { font-size: 16px; line-height: 1; color: var(--red); }
 
 .chip-clear {

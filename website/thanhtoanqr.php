@@ -66,7 +66,7 @@ $qrUrl = "https://img.vietqr.io/image/"
     <style>
         body {
             font-family: Arial, sans-serif;
-            background: #f4f6fb;
+            background: #f6f7f2;
             margin: 0;
             padding: 30px;
         }
@@ -82,7 +82,7 @@ $qrUrl = "https://img.vietqr.io/image/"
         }
 
         h2 {
-            color: #1e3a8a;
+            color: #134e4a;
         }
 
         .qr-image {
@@ -94,13 +94,13 @@ $qrUrl = "https://img.vietqr.io/image/"
         .info {
             text-align: left;
             line-height: 1.8;
-            background: #f1f5f9;
+            background: #e6f4f1;
             padding: 15px;
             border-radius: 8px;
         }
 
         .amount {
-            color: #dc2626;
+            color: #d94f5c;
             font-size: 22px;
             font-weight: bold;
         }
@@ -115,7 +115,7 @@ $qrUrl = "https://img.vietqr.io/image/"
             display: inline-block;
             margin-top: 15px;
             padding: 10px 20px;
-            background: #1e3a8a;
+            background: #134e4a;
             color: white;
             text-decoration: none;
             border-radius: 5px;

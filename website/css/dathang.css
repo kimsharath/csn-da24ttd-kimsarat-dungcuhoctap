@@ -7,8 +7,8 @@
 
 body {
     font-family: Arial, sans-serif;
-    background: #f4f7fb;
-    color: #333;
+    background: #f6f7f2;
+    color: #243331;
 }
 
 .container {
@@ -19,7 +19,7 @@ body {
 
 /* HEADER */
 .header {
-    background: #1e3a8a;
+    background: #134e4a;
     color: white;
     text-align: center;
     padding: 25px;
@@ -43,13 +43,13 @@ body {
 }
 
 .menu a {
-    color: #1e3a8a;
+    color: #134e4a;
     text-decoration: none;
     font-weight: bold;
 }
 
 .menu a:hover {
-    color: #2563eb;
+    color: #0f766e;
 }
 
 /* MAIN */
@@ -61,7 +61,7 @@ body {
 
 .page-title {
     text-align: center;
-    color: #1e3a8a;
+    color: #134e4a;
     margin-bottom: 30px;
 }
 
@@ -81,7 +81,7 @@ body {
 }
 
 .checkout-box h3 {
-    color: #1e3a8a;
+    color: #134e4a;
     margin-bottom: 20px;
 }
 
@@ -103,7 +103,7 @@ body {
 .customer-info input:focus,
 .customer-info textarea:focus {
     outline: none;
-    border-color: #2563eb;
+    border-color: #0f766e;
 }
 
 /* PRODUCTS */
@@ -116,14 +116,14 @@ body {
 }
 
 .order-product p {
-    color: #64748b;
+    color: #64736f;
     font-size: 14px;
     margin-top: 5px;
 }
 
 .total-price {
     text-align: right;
-    color: #dc2626;
+    color: #d94f5c;
     font-size: 21px;
     font-weight: bold;
     margin: 22px 0;
@@ -161,12 +161,12 @@ body {
 }
 
 .btn-submit {
-    background: #1e3a8a;
+    background: #134e4a;
     color: white;
 }
 
 .btn-submit:hover {
-    background: #2563eb;
+    background: #0f766e;
 }
 
 .btn-back {
@@ -206,7 +206,7 @@ body {
 
 /* FOOTER */
 .footer {
-    background: #172554;
+    background: #103a37;
     color: white;
     text-align: center;
     padding: 30px 15px;

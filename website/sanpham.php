@@ -2,11 +2,27 @@
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
+header("Cache-Control: no-store, no-cache, must-revalidate, max-age=0");
+header("Pragma: no-cache");
 
 require_once "config/database.php";
 
 function e($value) {
     return htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
+}
+
+function duongDanAnhSanPham($duongDan) {
+    $duongDan = trim((string)$duongDan);
+    if ($duongDan === '' || preg_match('/^https?:\/\//i', $duongDan)) {
+        return $duongDan;
+    }
+
+    $duongDan = ltrim($duongDan, '/');
+    if (strpos($duongDan, 'images/') === 0) {
+        return '../' . $duongDan;
+    }
+
+    return $duongDan;
 }
 
 // Tạo link giữ nguyên bộ lọc hiện tại, chỉ đổi phần cần thay
@@ -321,7 +337,7 @@ $coBoLoc = ($tuKhoa !== '' || $maDM > 0 || $conHang);
                         <article class="card <?= $het ? 'is-out' : '' ?>">
                             <a href="<?= $link ?>" class="card-media">
                                 <?php if (!empty($sp['HinhAnh'])): ?>
-                                    <img src="<?= e($sp['HinhAnh']) ?>" alt="<?= e($sp['TenSP']) ?>" loading="lazy">
+                                    <img src="<?= e(duongDanAnhSanPham($sp['HinhAnh'])) ?>" alt="<?= e($sp['TenSP']) ?>" loading="lazy">
                                 <?php else: ?>
                                     <span class="card-noimg">📦</span>
                                 <?php endif; ?>

@@ -80,6 +80,36 @@ $danhSach = $stmt->fetchAll(PDO::FETCH_ASSOC);
             color: #1e3a8a;
         }
 
+        .page-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .page-header h2 {
+            margin: 0;
+        }
+
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 40px;
+            padding: 8px 14px;
+            border-radius: 6px;
+            background: #1e3a8a;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.2s ease;
+        }
+
+        .btn-back:hover {
+            background: #162f72;
+        }
+
         .message {
             padding: 12px;
             background: #dbeafe;
@@ -139,7 +169,10 @@ $danhSach = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 <body>
 
-<h2>QUẢN LÝ THANH TOÁN</h2>
+<div class="page-header">
+    <h2>QUẢN LÝ THANH TOÁN</h2>
+    <a href="index.php" class="btn-back">← Quay về trang chủ Admin</a>
+</div>
 
 <?php if ($thongBao !== ''): ?>
     <div class="message">

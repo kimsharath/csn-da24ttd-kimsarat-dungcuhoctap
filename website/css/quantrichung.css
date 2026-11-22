@@ -1374,3 +1374,42 @@ body {
     }
 }
 
+/* Tông màu riêng cho phần chi tiết đơn hàng */
+.order-detail-section h2,
+.order-detail-section h3 {
+    color: #134e4a;
+}
+
+.order-detail-section th {
+    background: #e6f4f1;
+    color: #134e4a;
+}
+
+.order-detail-section td {
+    border-color: #dce7e2;
+}
+
+.order-detail-heading .btn-cancel {
+    background: #f4a261;
+    color: #134e4a;
+}
+
+.order-detail-heading .btn-cancel:hover {
+    background: #e07a36;
+}
+
+.order-customer-info {
+    border-color: #dce7e2;
+    background: #f6f7f2;
+}
+
+.order-customer-info h3,
+.order-customer-info p,
+.order-total {
+    color: #134e4a;
+}
+
+.order-total strong {
+    color: #d94f5c;
+}
+

@@ -11,6 +11,18 @@ if (!isset($_SESSION['MaKH'])) {
 
 $maKH = $_SESSION['MaKH'];
 $thongBao = "";
+$tenNguoiDung = 'Khách hàng';
+
+$stmtHoTen = $conn->prepare("
+    SELECT HoTen
+    FROM KhachHang
+    WHERE MaKH = :makh
+");
+$stmtHoTen->execute([':makh' => (int)$maKH]);
+$hoTen = $stmtHoTen->fetchColumn();
+if (is_string($hoTen) && trim($hoTen) !== '') {
+    $tenNguoiDung = trim($hoTen);
+}
 
 // 1. Lấy giỏ hàng của khách hàng
 $sqlGH = "SELECT MaGH FROM GioHang WHERE MaKH = :makh";
@@ -231,7 +243,7 @@ foreach ($dsGioHang as $item) {
 
         <div class="header-right">
             <span class="welcome">
-                Xin chào, <?= htmlspecialchars($_SESSION['TenDN'] ?? 'Khách hàng') ?>
+                Xin chào, <?= htmlspecialchars($tenNguoiDung) ?>
             </span>
 
             <a href="sanpham.php" class="header-link">

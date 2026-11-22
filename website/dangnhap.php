@@ -34,9 +34,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
         // Tìm tài khoản trong MySQL
         $sql = "
-            SELECT MaTK, MaKH, TenDN, MatKhau, VaiTro
-            FROM taikhoan
-            WHERE TenDN = :tendn
+            SELECT TK.MaTK, TK.MaKH, TK.TenDN, TK.MatKhau, TK.VaiTro, KH.HoTen
+            FROM taikhoan TK
+            LEFT JOIN khachhang KH ON KH.MaKH = TK.MaKH
+            WHERE TK.TenDN = :tendn
         ";
 
         $stmt = $conn->prepare($sql);
@@ -58,6 +59,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             $_SESSION['MaKH'] = $taiKhoan['MaKH'];
             $_SESSION['TenDN'] = $taiKhoan['TenDN'];
             $_SESSION['VaiTro'] = $taiKhoan['VaiTro'];
+            if (is_string($taiKhoan['HoTen'] ?? null) && trim($taiKhoan['HoTen']) !== '') {
+                $_SESSION['HoTen'] = trim($taiKhoan['HoTen']);
+            }
 
             // Phân quyền và chuyển trang
             if ($taiKhoan['VaiTro'] === 'Admin') {

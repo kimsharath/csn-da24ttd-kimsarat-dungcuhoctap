@@ -2,6 +2,8 @@
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
+header("Cache-Control: no-store, no-cache, must-revalidate, max-age=0");
+header("Pragma: no-cache");
 
 require_once "config/database.php";
 
@@ -82,7 +84,27 @@ try {
 
 $daDangNhap   = isset($_SESSION['MaTK']);
 $laAdmin      = $daDangNhap && ($_SESSION['VaiTro'] ?? '') === 'Admin';
-$tenNguoiDung = $_SESSION['TenDN'] ?? 'Người dùng';
+$tenNguoiDung = ($_SESSION['VaiTro'] ?? '') === 'KhachHang'
+    ? 'Khách hàng'
+    : ($_SESSION['TenDN'] ?? 'Người dùng');
+
+if ($daDangNhap && !empty($_SESSION['MaKH'])) {
+    try {
+        $stmtHoTen = $conn->prepare("
+            SELECT HoTen
+            FROM KhachHang
+            WHERE MaKH = :makh
+        ");
+        $stmtHoTen->execute([':makh' => (int)$_SESSION['MaKH']]);
+        $hoTen = $stmtHoTen->fetchColumn();
+
+        if (is_string($hoTen) && trim($hoTen) !== '') {
+            $tenNguoiDung = trim($hoTen);
+        }
+    } catch (PDOException $ex) {
+        error_log($ex->getMessage());
+    }
+}
 
 // Số mặt hàng trong giỏ (đổi 'GioHang' cho đúng tên session của bạn)
 $soGioHang = (isset($_SESSION['GioHang']) && is_array($_SESSION['GioHang']))

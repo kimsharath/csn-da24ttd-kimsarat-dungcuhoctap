@@ -11,8 +11,8 @@
 
 body {
         font-family: Arial, sans-serif;
-    background-color: #f4f7fb;
-    color: #333;
+    background-color: #f6f7f2;
+    color: #243331;
     line-height: 1.6;
 }
 
@@ -26,7 +26,7 @@ body {
    2. HEADER
 ============================== */
 .header {
-    background-color: #1e3a8a;
+    background-color: #134e4a;
     color: white;
     padding: 25px 0;
     text-align: center;
@@ -40,7 +40,7 @@ body {
 
 .header p {
     font-size: 15px;
-    color: #dbeafe;
+    color: #d8efea;
 }
 
 /* ==============================
@@ -60,7 +60,7 @@ body {
 
 .menu a {
     text-decoration: none;
-    color: #1e3a8a;
+    color: #134e4a;
     font-weight: bold;
     font-size: 15px;
     padding: 17px 0;
@@ -68,8 +68,8 @@ body {
 }
 
 .menu a:hover {
-    color: #2563eb;
-    border-bottom: 3px solid #2563eb;
+    color: #0f766e;
+    border-bottom: 3px solid #0f766e;
 }
 
 /* ==============================
@@ -83,7 +83,7 @@ body {
 
 .detail-container > h2 {
     text-align: center;
-    color: #1e3a8a;
+    color: #134e4a;
     font-size: 26px;
     margin-bottom: 30px;
 }
@@ -107,7 +107,7 @@ body {
     align-items: center;
     justify-content: center;
     min-height: 350px;
-    background-color: #f8fafc;
+    background-color: #f6f7f2;
     border-radius: 10px;
     padding: 20px;
 }
@@ -135,19 +135,19 @@ body {
 }
 
 .detail-category {
-    color: #64748b;
+    color: #64736f;
     font-size: 14px;
     margin-bottom: 10px;
 }
 
 .detail-info h2 {
-    color: #1e3a8a;
+    color: #134e4a;
     font-size: 26px;
     margin-bottom: 15px;
 }
 
 .detail-price {
-    color: #dc2626;
+    color: #d94f5c;
     font-size: 25px;
     font-weight: bold;
     margin-bottom: 15px;
@@ -164,19 +164,19 @@ body {
     width: 100%;
     margin: 15px 0 20px;
     padding: 18px;
-    background-color: #f1f5f9;
-    border-left: 4px solid #2563eb;
+    background-color: #e6f4f1;
+    border-left: 4px solid #0f766e;
     border-radius: 5px;
 }
 
 .detail-description h3 {
-    color: #1e3a8a;
+    color: #134e4a;
     font-size: 17px;
     margin-bottom: 10px;
 }
 
 .detail-description p {
-    color: #475569;
+    color: #475e59;
     font-size: 15px;
 }
 
@@ -205,8 +205,8 @@ body {
 }
 
 .quantity-input:focus {
-    border-color: #2563eb;
-    box-shadow: 0 0 5px rgba(37, 99, 235, 0.25);
+    border-color: #0f766e;
+    box-shadow: 0 0 5px rgba(15, 118, 110, 0.25);
 }
 
 /* ==============================
@@ -216,7 +216,7 @@ body {
     display: block;
     width: 100%;
     padding: 13px;
-    background-color: #1e3a8a;
+    background-color: #134e4a;
     color: white;
     border: none;
     border-radius: 7px;
@@ -227,7 +227,7 @@ body {
 }
 
 .btn-cart:hover {
-    background-color: #2563eb;
+    background-color: #0f766e;
     transform: translateY(-2px);
 }
 
@@ -237,14 +237,14 @@ body {
 .btn-back {
     display: inline-block;
     text-decoration: none;
-    color: #1e3a8a;
+    color: #134e4a;
     font-weight: bold;
     padding: 10px 0;
     transition: 0.3s;
 }
 
 .btn-back:hover {
-    color: #2563eb;
+    color: #0f766e;
     text-decoration: underline;
 }
 
@@ -252,7 +252,7 @@ body {
    11. FOOTER
 ============================== */
 .footer {
-    background-color: #172554;
+    background-color: #103a37;
     color: white;
     margin-top: 50px;
 }
@@ -269,22 +269,22 @@ body {
 
 .footer-col h3,
 .footer-col h4 {
-    color: #bfdbfe;
+    color: #a9d8cd;
     margin-bottom: 15px;
 }
 
 .footer-col p {
     font-size: 14px;
-    color: #e2e8f0;
+    color: #c7dfd9;
     margin-bottom: 10px;
 }
 
 .footer-bottom {
-    background-color: #0f172a;
+    background-color: #0d302d;
     text-align: center;
     padding: 15px;
     font-size: 13px;
-    color: #cbd5e1;
+    color: #b7d0c9;
 }
 
 /* ==============================

@@ -6,26 +6,26 @@
 @import url("https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap");
 
 :root {
-    --ink: #1b2a6b;
-    --ink-2: #2f46b8;
-    --ink-soft: #eef1fc;
-    --accent: #ffd43b;
-    --accent-dark: #f0bf12;
-    --red: #e03a3e;
+    --ink: #134e4a;
+    --ink-2: #0f766e;
+    --ink-soft: #e6f4f1;
+    --accent: #f4a261;
+    --accent-dark: #e07a36;
+    --red: #d94f5c;
     --green: #178a5e;
     --orange: #d9730d;
 
-    --bg: #f4f6fb;
+    --bg: #f6f7f2;
     --white: #fff;
-    --text: #1d2238;
-    --muted: #666e8a;
-    --line: #e1e5f2;
+    --text: #243331;
+    --muted: #64736f;
+    --line: #dce7e2;
 
     --font: "Be Vietnam Pro", "Segoe UI", Roboto, Arial, sans-serif;
     --r-sm: 8px;
     --r-md: 14px;
     --r-lg: 22px;
-    --shadow: 0 6px 20px rgba(27, 42, 107, 0.09);
+    --shadow: 0 6px 20px rgba(19, 78, 74, 0.10);
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -201,7 +201,7 @@ ul { list-style: none; }
     border-radius: 999px;
     transition: background 0.15s;
 }
-.cart:hover { background: #dfe5fa; }
+.cart:hover { background: #d3ebe5; }
 .cart-count {
     min-width: 20px;
     height: 20px;
@@ -255,8 +255,8 @@ ul { list-style: none; }
     padding: 56px 48px;
     color: var(--white);
     background:
-        radial-gradient(circle at 85% 20%, rgba(255, 212, 59, 0.22), transparent 45%),
-        linear-gradient(135deg, var(--ink) 0%, #26399c 100%);
+        radial-gradient(circle at 85% 20%, rgba(244, 162, 97, 0.24), transparent 45%),
+        linear-gradient(135deg, var(--ink) 0%, #0f766e 100%);
     border-radius: var(--r-lg);
 }
 .hero-tag {
@@ -277,7 +277,7 @@ ul { list-style: none; }
     line-height: 1.18;
     letter-spacing: -0.02em;
 }
-.hero-desc { max-width: 440px; margin-bottom: 28px; color: #d6dcf6; }
+.hero-desc { max-width: 440px; margin-bottom: 28px; color: #d8efea; }
 .hero-buttons { display: flex; flex-wrap: wrap; gap: 12px; }
 .hero-photo {
     position: absolute;
@@ -322,8 +322,8 @@ ul { list-style: none; }
     border-radius: 12px;
     background: rgba(255, 255, 255, 0.9);
 }
-.promo-yellow { color: var(--ink); background: var(--accent); }
-.promo-blue { color: var(--ink); background: #d9e1fb; }
+.promo-yellow { color: var(--ink); background: #fce5cc; }
+.promo-blue { color: var(--ink); background: #d9eee8; }
 
 /* ---------- Cam kết ---------- */
 .perks {
@@ -494,14 +494,14 @@ ul { list-style: none; }
     gap: 24px;
     padding: 36px 44px;
     color: var(--white);
-    background: linear-gradient(135deg, var(--ink) 0%, #26399c 100%);
+    background: linear-gradient(135deg, var(--ink) 0%, #0f766e 100%);
     border-radius: var(--r-lg);
 }
 .cta h2 { margin-bottom: 4px; font-size: 24px; font-weight: 800; }
-.cta p { color: #d6dcf6; }
+.cta p { color: #d8efea; }
 
 /* ---------- Footer ---------- */
-.footer { margin-top: 72px; color: #c9d0f0; background: #121c4d; }
+.footer { margin-top: 72px; color: #c7dfd9; background: #103a37; }
 
 .footer-grid {
     display: grid;
@@ -520,7 +520,7 @@ ul { list-style: none; }
     padding: 16px 0;
     font-size: 13px;
     text-align: center;
-    color: #8f99c9;
+    color: #8fbab3;
     border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
 

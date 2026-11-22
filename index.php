@@ -137,8 +137,8 @@ $danhmuc = $stmtDM->fetchAll(PDO::FETCH_ASSOC);
 
     <div>
         <h3>Thông tin liên hệ</h3>
-        <p>Email: studystore@example.com</p>
-        <p>Hotline: 0123 456 789</p>
+        <p>Email: kimsarat0354399075@gmail.com</p>
+        <p>Hotline: 0358564323</p>
     </div>
 
     <div>

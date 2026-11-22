@@ -1,16 +1,33 @@
 /* Giao diện đăng nhập */
 body {
     font-family: Arial, sans-serif;
-    background-color: #f4f7fb;
-    color: #333;
+    background-color: #f6f7f2;
+    color: #243331;
     line-height: 1.6;
 }
+
+.header {
+    padding: 24px 15px;
+    background: #134e4a;
+    color: #fff;
+    text-align: center;
+}
+
+.header h1 {
+    margin-bottom: 5px;
+    color: #fff;
+}
+
+.header p {
+    color: #d8efea;
+}
+
 .login-container {
     min-height: 550px;
     display: flex;
     justify-content: center;
     align-items: center;
-    background: #f3f4f6;
+    background: #f6f7f2;
     padding: 30px 15px;
 }
 
@@ -25,7 +42,7 @@ body {
 
 .login-box h2 {
     text-align: center;
-    color: #1e3a8a;
+    color: #134e4a;
     margin-bottom: 10px;
 }
 
@@ -55,13 +72,13 @@ body {
 }
 
 .login-group input:focus {
-    border-color: #1e3a8a;
+    border-color: #0f766e;
 }
 
 .login-button {
     width: 100%;
     padding: 13px;
-    background: #1e3a8a;
+    background: #134e4a;
     color: white;
     border: none;
     border-radius: 5px;
@@ -70,7 +87,7 @@ body {
 }
 
 .login-button:hover {
-    background: #2563eb;
+    background: #0f766e;
 }
 
 .login-error {
@@ -90,7 +107,7 @@ body {
 
 .register-link a,
 .back-link a {
-    color: #1e3a8a;
+    color: #0f766e;
     text-decoration: none;
 }
 
@@ -105,7 +122,7 @@ body {
 
 /* ===== MENU ĐIỀU HƯỚNG ===== */
 .menu {
-    background-color: #1e3a8a;
+    background-color: #134e4a;
     padding: 15px 0;
     width: 100%;
 }
@@ -133,14 +150,14 @@ body {
 
 /* Khi di chuột */
 .menu a:hover {
-    color: #facc15;
-    border-bottom: 2px solid #facc15;
+    color: #f4a261;
+    border-bottom: 2px solid #f4a261;
 }
 
 /* Mục đang được chọn */
 .menu a.active {
-    color: #facc15;
-    border-bottom: 2px solid #facc15;
+    color: #f4a261;
+    border-bottom: 2px solid #f4a261;
 }
 
 /* Responsive */

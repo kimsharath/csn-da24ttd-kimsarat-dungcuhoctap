@@ -266,6 +266,7 @@ if ($phuongThuc === 'Chuyển khoản') {
         <a href="trangchu.php">Trang chủ</a>
         <a href="sanpham.php">Sản phẩm</a>
         <a href="giohang.php" class="active">Giỏ hàng</a>
+        <span>Xin chào, <?= htmlspecialchars($khachHang['HoTen']) ?></span>
     </div>
 </nav>
 

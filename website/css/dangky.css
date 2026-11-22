@@ -1,12 +1,28 @@
 /* Giao diện trang đăng ký */
  body {
     font-family: Arial, sans-serif;
-    background-color: #f4f7fb;
-    color: #333;
+    background-color: #f6f7f2;
+    color: #243331;
     line-height: 1.6;
  }
+.header {
+    padding: 24px 15px;
+    background: #134e4a;
+    color: #fff;
+    text-align: center;
+}
+
+.header h1 {
+    margin-bottom: 5px;
+    color: #fff;
+}
+
+.header p {
+    color: #d8efea;
+}
+
 .register-container {
-    background: #f3f4f6;
+    background: #f6f7f2;
     padding: 40px 15px;
     display: flex;
     justify-content: center;
@@ -23,7 +39,7 @@
 
 .register-box h2 {
     text-align: center;
-    color: #1e3a8a;
+    color: #134e4a;
     margin-bottom: 10px;
 }
 
@@ -53,13 +69,13 @@
 }
 
 .register-group input:focus {
-    border-color: #1e3a8a;
+    border-color: #0f766e;
 }
 
 .register-button {
     width: 100%;
     padding: 13px;
-    background: #1e3a8a;
+    background: #134e4a;
     color: white;
     border: none;
     border-radius: 5px;
@@ -68,7 +84,7 @@
 }
 
 .register-button:hover {
-    background: #2563eb;
+    background: #0f766e;
 }
 
 .register-message {
@@ -96,7 +112,7 @@
 
 .login-link a,
 .register-box .back-link a {
-    color: #1e3a8a;
+    color: #0f766e;
     text-decoration: none;
 }
 
