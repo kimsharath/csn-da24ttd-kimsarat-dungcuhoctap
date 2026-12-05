@@ -71,7 +71,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
             } elseif ($taiKhoan['VaiTro'] === 'KhachHang') {
 
-                header("Location: trangchu.php");
+                $trangSauDangNhap = isset($_SESSION['GioHangChoDangNhap'])
+                    ? "giohang.php"
+                    : "trangchu.php";
+                header("Location: " . $trangSauDangNhap);
                 exit;
 
             } else {

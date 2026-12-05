@@ -17,12 +17,17 @@ function duongDanAnhSanPham($duongDan) {
         return $duongDan;
     }
 
+    $duongDan = str_replace('\\', '/', $duongDan);
+    $duongDan = preg_replace('#^(\.\./)+#', '', $duongDan);
+    $duongDan = preg_replace('#^website/#', '', $duongDan);
     $duongDan = ltrim($duongDan, '/');
-    if (strpos($duongDan, 'images/') === 0) {
-        return '../' . $duongDan;
+    if (preg_match('#(?:^|/)images/(.+)$#i', $duongDan, $matches)) {
+        return '../images/' . $matches[1];
     }
 
-    return $duongDan;
+    return strpos($duongDan, '/') === false
+        ? '../images/' . $duongDan
+        : $duongDan;
 }
 
 // Tạo link giữ nguyên bộ lọc hiện tại, chỉ đổi phần cần thay
@@ -206,9 +211,12 @@ $coBoLoc = ($tuKhoa !== '' || $maDM > 0 || $conHang);
     <nav class="menu" aria-label="Danh mục">
         <div class="container menu-inner">
             <a href="trangchu.php">Trang chủ</a>
-            <a href="sanpham.php" class="active">Tất cả sản phẩm</a>
+            <a href="sanpham.php" <?= $maDM === 0 ? 'class="active"' : '' ?>>Tất cả sản phẩm</a>
             <?php foreach (array_slice($danhMuc, 0, 5) as $dm): ?>
-                <a href="sanpham.php?madm=<?= (int)$dm['MaDM'] ?>"><?= e($dm['TenDM']) ?></a>
+                <a href="sanpham.php?madm=<?= (int)$dm['MaDM'] ?>"
+                   <?= $maDM === (int)$dm['MaDM'] ? 'class="active"' : '' ?>>
+                    <?= e($dm['TenDM']) ?>
+                </a>
             <?php endforeach; ?>
             <a href="#lienhe">Liên hệ</a>
         </div>
@@ -445,5 +453,15 @@ $coBoLoc = ($tuKhoa !== '' || $maDM > 0 || $conHang);
     </div>
 </footer>
 
+<script>
+document.querySelectorAll('.menu-inner a[href="#lienhe"]').forEach(function (link) {
+    link.addEventListener('click', function () {
+        document.querySelectorAll('.menu-inner a').forEach(function (menuLink) {
+            menuLink.classList.remove('active');
+        });
+        link.classList.add('active');
+    });
+});
+</script>
 </body>
 </html>

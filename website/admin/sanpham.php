@@ -36,14 +36,17 @@ function duongDanAnh($hinhAnh) {
         return $hinhAnh;
     }
 
-    // Đường dẫn trong cột HinhAnh được lưu tính từ thư mục gốc của dự án.
+    $hinhAnh = str_replace('\\', '/', $hinhAnh);
     $hinhAnh = preg_replace('#^(\.\./)+#', '', $hinhAnh);
-
-    if (strpos($hinhAnh, 'images/') === 0) {
-        return '../../' . $hinhAnh;
+    $hinhAnh = preg_replace('#^website/#', '', $hinhAnh);
+    $hinhAnh = ltrim($hinhAnh, '/');
+    if (preg_match('#(?:^|/)images/(.+)$#i', $hinhAnh, $matches)) {
+        return '../../images/' . $matches[1];
     }
 
-    return '../' . ltrim($hinhAnh, '/');
+    return strpos($hinhAnh, '/') === false
+        ? '../../images/' . $hinhAnh
+        : '../' . $hinhAnh;
 }
 
 function taiAnhSanPham($tenFileForm) {

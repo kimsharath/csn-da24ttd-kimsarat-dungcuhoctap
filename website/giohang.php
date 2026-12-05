@@ -3,8 +3,34 @@
 session_start();
 require_once "config/database.php";
 
+function duongDanAnhGioHang($duongDan) {
+    $duongDan = trim((string)$duongDan);
+    if ($duongDan === '' || preg_match('/^https?:\/\//i', $duongDan)) {
+        return $duongDan;
+    }
+
+    $duongDan = str_replace('\\', '/', $duongDan);
+    $duongDan = preg_replace('#^(\.\./)+#', '', $duongDan);
+    $duongDan = preg_replace('#^website/#', '', $duongDan);
+    $duongDan = ltrim($duongDan, '/');
+    if (preg_match('#(?:^|/)images/(.+)$#i', $duongDan, $matches)) {
+        return '../images/' . $matches[1];
+    }
+
+    return strpos($duongDan, '/') === false
+        ? '../images/' . $duongDan
+        : $duongDan;
+}
+
 // Chỉ khách hàng đã đăng nhập mới được sử dụng giỏ hàng
 if (!isset($_SESSION['MaKH'])) {
+    if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['hanhDong'] ?? '') === 'them') {
+        $_SESSION['GioHangChoDangNhap'] = [
+            'MaSP' => (int)($_POST['MaSP'] ?? 0),
+            'SL' => max(1, (int)($_POST['SL'] ?? 1))
+        ];
+    }
+
     header("Location: dangnhap.php");
     exit;
 }
@@ -25,7 +51,13 @@ if (is_string($hoTen) && trim($hoTen) !== '') {
 }
 
 // 1. Lấy giỏ hàng của khách hàng
-$sqlGH = "SELECT MaGH FROM GioHang WHERE MaKH = :makh";
+$sqlGH = "
+    SELECT MaGH
+    FROM GioHang
+    WHERE MaKH = :makh
+    ORDER BY MaGH DESC
+    LIMIT 1
+";
 $stmtGH = $conn->prepare($sqlGH);
 $stmtGH->execute([':makh' => $maKH]);
 $maGH = $stmtGH->fetchColumn();
@@ -43,16 +75,22 @@ if (!$maGH) {
     $maGH = $conn->lastInsertId();
 }
 
-// 2. Xử lý các thao tác trong giỏ hàng
-if ($_SERVER["REQUEST_METHOD"] === "POST") {
+$themSauDangNhap = null;
+if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_SESSION['GioHangChoDangNhap'])) {
+    $themSauDangNhap = $_SESSION['GioHangChoDangNhap'];
+    unset($_SESSION['GioHangChoDangNhap']);
+}
 
-    $hanhDong = $_POST['hanhDong'] ?? '';
+// 2. Xử lý các thao tác trong giỏ hàng
+if ($_SERVER["REQUEST_METHOD"] === "POST" || $themSauDangNhap !== null) {
+
+    $hanhDong = $themSauDangNhap !== null ? 'them' : ($_POST['hanhDong'] ?? '');
 
     // THÊM SẢN PHẨM
     if ($hanhDong === 'them') {
 
-        $maSP = (int)($_POST['MaSP'] ?? 0);
-        $soLuong = max(1, (int)($_POST['SL'] ?? 1));
+        $maSP = (int)($themSauDangNhap['MaSP'] ?? $_POST['MaSP'] ?? 0);
+        $soLuong = max(1, (int)($themSauDangNhap['SL'] ?? $_POST['SL'] ?? 1));
 
         // Kiểm tra tồn kho
         $sqlSP = "SELECT SoLuongTon FROM SanPham WHERE MaSP = :masp";
@@ -245,10 +283,6 @@ foreach ($dsGioHang as $item) {
             <span class="welcome">
                 Xin chào, <?= htmlspecialchars($tenNguoiDung) ?>
             </span>
-
-            <a href="sanpham.php" class="header-link">
-                Tiếp tục mua hàng
-            </a>
         </div>
     </div>
 </header>
@@ -301,7 +335,7 @@ foreach ($dsGioHang as $item) {
                                 <td class="product-image">
                                     <?php if (!empty($item['HinhAnh'])): ?>
                                         <img
-                                            src="<?= htmlspecialchars($item['HinhAnh']) ?>"
+                                            src="<?= htmlspecialchars(duongDanAnhGioHang($item['HinhAnh'])) ?>"
                                             alt="<?= htmlspecialchars($item['TenSP']) ?>"
                                             onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
                                         >

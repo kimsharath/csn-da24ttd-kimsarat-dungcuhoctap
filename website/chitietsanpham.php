@@ -11,8 +11,17 @@ function duongDanAnhChiTiet($duongDan) {
         return $duongDan;
     }
 
+    $duongDan = str_replace('\\', '/', $duongDan);
+    $duongDan = preg_replace('#^(\.\./)+#', '', $duongDan);
+    $duongDan = preg_replace('#^website/#', '', $duongDan);
     $duongDan = ltrim($duongDan, '/');
-    return strpos($duongDan, 'images/') === 0 ? '../' . $duongDan : $duongDan;
+    if (preg_match('#(?:^|/)images/(.+)$#i', $duongDan, $matches)) {
+        return '../images/' . $matches[1];
+    }
+
+    return strpos($duongDan, '/') === false
+        ? '../images/' . $duongDan
+        : $duongDan;
 }
 
 // 1. Lấy mã sản phẩm từ URL

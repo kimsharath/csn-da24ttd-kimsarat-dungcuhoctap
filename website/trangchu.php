@@ -19,12 +19,17 @@ function anhTrangChu($duongDan) {
         return $duongDan;
     }
 
+    $duongDan = str_replace('\\', '/', $duongDan);
+    $duongDan = preg_replace('#^(\.\./)+#', '', $duongDan);
+    $duongDan = preg_replace('#^website/#', '', $duongDan);
     $duongDan = ltrim($duongDan, '/');
-    if (strpos($duongDan, 'images/') === 0) {
-        return '../' . $duongDan;
+    if (preg_match('#(?:^|/)images/(.+)$#i', $duongDan, $matches)) {
+        return '../images/' . $matches[1];
     }
 
-    return $duongDan;
+    return strpos($duongDan, '/') === false
+        ? '../images/' . $duongDan
+        : $duongDan;
 }
 
 function anhDanhMuc($tenDanhMuc, $viTri) {
@@ -186,7 +191,7 @@ $soGioHang = (isset($_SESSION['GioHang']) && is_array($_SESSION['GioHang']))
             <p class="hero-tag">Mùa tựu trường</p>
             <h1>Đầy đủ dụng cụ,<br>sẵn sàng vào năm học mới</h1>
             <p class="hero-desc">
-                Bút, vở, balo, máy tính và nhiều hơn nữa, giá hợp lý cho học sinh và sinh viên.
+                Bút, vở, balo, gôm tẩy và nhiều hơn nữa, giá hợp lý cho học sinh và sinh viên.
             </p>
             <div class="hero-buttons">
                 <a href="sanpham.php" class="btn btn-accent btn-lg">Mua sắm ngay</a>
@@ -367,5 +372,15 @@ $soGioHang = (isset($_SESSION['GioHang']) && is_array($_SESSION['GioHang']))
     </div>
 </footer>
 
+<script>
+document.querySelectorAll('.menu-inner a[href="#lienhe"]').forEach(function (link) {
+    link.addEventListener('click', function () {
+        document.querySelectorAll('.menu-inner a').forEach(function (menuLink) {
+            menuLink.classList.remove('active');
+        });
+        link.classList.add('active');
+    });
+});
+</script>
 </body>
 </html>
