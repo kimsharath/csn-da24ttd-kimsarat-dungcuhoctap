@@ -20,8 +20,8 @@
 
 .period-filter {
     display: flex;
-    align-items: center;
-    gap: 12px;
+    align-items: flex-end;
+    gap: 14px;
     margin-bottom: 22px;
     padding: 16px 18px;
     background: #fff;
@@ -29,12 +29,21 @@
     border-radius: 12px;
 }
 
+.period-control {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 150px;
+}
+
 .period-filter label {
+    color: #475569;
+    font-size: 12px;
     font-weight: 700;
 }
 
 .period-filter select {
-    min-width: 180px;
+    min-width: 150px;
     padding: 10px 12px;
     border: 1px solid #cbd5e1;
     border-radius: 7px;
@@ -54,15 +63,23 @@
     padding: 22px;
     background: #fff;
     border: 1px solid #e2e8f0;
-    border-radius: 13px;
-    box-shadow: 0 5px 18px rgba(15, 23, 42, .04);
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, .05);
 }
 
 .stats-card {
+    position: relative;
+    overflow: hidden;
     display: flex;
     flex-direction: column;
     gap: 10px;
     border-top: 4px solid #0f766e;
+    transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.stats-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(15, 23, 42, .09);
 }
 
 .stats-card:nth-child(2) {
@@ -82,6 +99,8 @@
 .stats-card strong {
     color: #0f766e;
     font-size: 25px;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
 }
 
 .stats-card:nth-child(2) strong {
@@ -111,48 +130,63 @@
     font-size: 19px;
 }
 
-.monthly-list {
-    display: flex;
-    flex-direction: column;
-    gap: 13px;
-}
-
-.monthly-row {
+.daily-list {
     display: grid;
-    grid-template-columns: 65px minmax(80px, 1fr) minmax(130px, auto) 70px;
-    align-items: center;
-    gap: 14px;
-    color: #475569;
-    font-size: 13px;
+    align-items: end;
+    gap: 7px;
+    overflow-x: auto;
+    padding: 8px 2px 6px;
+    scrollbar-width: thin;
 }
 
-.month-label {
+.daily-row {
+    min-width: 22px;
+    display: grid;
+    grid-template-rows: auto 150px auto;
+    align-items: end;
+    gap: 8px;
+    color: #475569;
+    text-align: center;
+}
+
+.day-label {
     color: #1e293b;
+    font-size: 10px;
 }
 
 .revenue-track {
-    height: 13px;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    width: 100%;
+    height: 150px;
     overflow: hidden;
-    border-radius: 20px;
-    background: #eaf0fb;
+    border-bottom: 1px solid #cbd5e1;
+    border-radius: 6px 6px 2px 2px;
+    background: repeating-linear-gradient(
+        to top,
+        transparent 0,
+        transparent calc(25% - 1px),
+        #e8eef5 calc(25% - 1px),
+        #e8eef5 25%
+    );
 }
 
 .revenue-bar {
     display: block;
-    height: 100%;
-    min-width: 3px;
-    border-radius: inherit;
-    background: linear-gradient(90deg, #0f766e, #2dd4bf);
+    width: min(18px, 72%);
+    min-height: 4px;
+    border-radius: 5px 5px 1px 1px;
+    background: linear-gradient(180deg, #2dd4bf 0%, #0f766e 100%);
+    box-shadow: 0 4px 12px rgba(15, 118, 110, .2);
+    transition: height .35s ease;
 }
 
-.month-revenue {
-    text-align: right;
-    font-weight: 700;
-    color: #1e293b;
-}
-
-.month-orders {
-    text-align: right;
+.day-orders {
+    color: #64748b;
+    font-size: 9px;
+    line-height: 1;
 }
 
 .top-products {
@@ -177,6 +211,15 @@
     font-weight: 700;
 }
 
+.top-products tbody tr:hover {
+    background: #f8fafc;
+}
+
+.top-products tbody td:first-child {
+    color: #0f766e;
+    font-weight: 800;
+}
+
 .top-products .empty {
     padding: 24px;
     text-align: center;
@@ -185,16 +228,7 @@
 
 @media (max-width: 850px) {
     .stats-cards {
-        grid-template-columns: 1fr;
-    }
-
-    .monthly-row {
-        grid-template-columns: 55px minmax(50px, 1fr) minmax(105px, auto);
-        gap: 9px;
-    }
-
-    .month-orders {
-        grid-column: 3;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
@@ -213,9 +247,26 @@
         width: 100%;
     }
 
-    .monthly-row {
-        grid-template-columns: 48px minmax(35px, 1fr) minmax(90px, auto);
-        gap: 7px;
-        font-size: 11px;
+    .period-control {
+        width: 100%;
     }
+
+    .period-filter button {
+        width: 100%;
+    }
+
+    .stats-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .stats-card,
+    .stats-panel {
+        padding: 18px;
+    }
+
+    .revenue-track {
+        height: 125px;
+    }
+
+    .daily-row { grid-template-rows: auto 125px auto; }
 }

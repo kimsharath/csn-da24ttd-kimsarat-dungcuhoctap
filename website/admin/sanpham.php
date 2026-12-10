@@ -453,6 +453,11 @@ $duongDanHinhAnhHienTai = preg_replace('#^(\.\./)+#', '', $hinhAnhHienTai);
                 <span>Quản lý thanh toán</span>
             </a>
 
+            <a href="thongke.php">
+                <span class="menu-icon">▥</span>
+                <span>Thống kê kinh doanh</span>
+            </a>
+
         </nav>
 
         <div class="sidebar-bottom">

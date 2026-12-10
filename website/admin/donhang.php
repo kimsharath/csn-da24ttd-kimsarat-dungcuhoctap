@@ -196,6 +196,7 @@ $danhSachDonHang = $stmt->fetchAll(PDO::FETCH_ASSOC);
             <a href="donhang.php" class="active"><span class="menu-icon">🛒</span><span>Quản lý đơn hàng</span></a>
             <a href="khachhang.php"><span class="menu-icon">♙</span><span>Quản lý khách hàng</span></a>
             <a href="quanlythanhtoan.php"><span class="menu-icon">▣</span><span>Quản lý thanh toán</span></a>
+            <a href="thongke.php"><span class="menu-icon">▥</span><span>Thống kê kinh doanh</span></a>
         </nav>
 
         <div class="sidebar-bottom">

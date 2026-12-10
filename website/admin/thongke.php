@@ -1,34 +1,55 @@
 <?php
 require_once "taoadmind.php";
 
-$khoangThangHopLe = [3, 6, 12];
-$soThang = isset($_GET['thang']) ? (int)$_GET['thang'] : 6;
-if (!in_array($soThang, $khoangThangHopLe, true)) {
-    $soThang = 6;
-}
+$thangHienTai = (int)(new DateTimeImmutable())->format('n');
+$namHienTai = (int)(new DateTimeImmutable())->format('Y');
+$thang = isset($_GET['thang']) ? (int)$_GET['thang'] : $thangHienTai;
+$nam = isset($_GET['nam']) ? (int)$_GET['nam'] : $namHienTai;
 
-$tuNgay = (new DateTimeImmutable('first day of this month'))
-    ->modify('-' . ($soThang - 1) . ' months')
-    ->format('Y-m-d');
+if ($thang < 1 || $thang > 12) {
+    $thang = $thangHienTai;
+}
+if ($nam < 2000 || $nam > $namHienTai) {
+    $nam = $namHienTai;
+}
 
 $thongKe = [
     'doanhThu' => 0,
     'soDonHang' => 0,
     'soSanPham' => 0
 ];
-$duLieuTheoThang = [];
+$duLieuTheoNgay = [];
 $sanPhamBanChay = [];
+$cacNam = range($namHienTai, max(2000, $namHienTai - 5));
 $loi = '';
 
 try {
+    $stmtNamDau = $conn->query("
+        SELECT MIN(YEAR(NgayDat))
+        FROM DonHang
+        WHERE NgayDat IS NOT NULL
+    ");
+    $namDauDuLieu = (int)$stmtNamDau->fetchColumn();
+    if ($namDauDuLieu >= 2000 && $namDauDuLieu < $namHienTai) {
+        $cacNam = range($namHienTai, $namDauDuLieu);
+    }
+    if (!in_array($nam, $cacNam, true)) {
+        $nam = $namHienTai;
+    }
+
+    $ngayDauThang = new DateTimeImmutable(sprintf('%04d-%02d-01', $nam, $thang));
+    $ngayDauThangKe = $ngayDauThang->modify('+1 month');
+    $tuNgay = $ngayDauThang->format('Y-m-d');
+    $denNgay = $ngayDauThangKe->format('Y-m-d');
+
     $stmtTongQuan = $conn->prepare("
         SELECT
             COALESCE(SUM(CASE WHEN TrangThai = 'Đã giao' THEN TongTien ELSE 0 END), 0) AS DoanhThu,
             COALESCE(SUM(CASE WHEN TrangThai <> 'Đã hủy' THEN 1 ELSE 0 END), 0) AS SoDonHang
         FROM DonHang
-        WHERE NgayDat >= :tuNgay
+        WHERE NgayDat >= :tuNgay AND NgayDat < :denNgay
     ");
-    $stmtTongQuan->execute([':tuNgay' => $tuNgay]);
+    $stmtTongQuan->execute([':tuNgay' => $tuNgay, ':denNgay' => $denNgay]);
     $ketQuaTongQuan = $stmtTongQuan->fetch(PDO::FETCH_ASSOC);
     if ($ketQuaTongQuan) {
         $thongKe['doanhThu'] = (float)$ketQuaTongQuan['DoanhThu'];
@@ -39,25 +60,25 @@ try {
         SELECT COALESCE(SUM(CT.SL), 0)
         FROM ChiTietDonHang CT
         INNER JOIN DonHang DH ON DH.MaDH = CT.MaDH
-        WHERE DH.NgayDat >= :tuNgay
+        WHERE DH.NgayDat >= :tuNgay AND DH.NgayDat < :denNgay
           AND DH.TrangThai <> 'Đã hủy'
     ");
-    $stmtSoSanPham->execute([':tuNgay' => $tuNgay]);
+    $stmtSoSanPham->execute([':tuNgay' => $tuNgay, ':denNgay' => $denNgay]);
     $thongKe['soSanPham'] = (int)$stmtSoSanPham->fetchColumn();
 
-    $stmtTheoThang = $conn->prepare("
+    $stmtTheoNgay = $conn->prepare("
         SELECT
-            DATE_FORMAT(NgayDat, '%Y-%m') AS Ky,
+            DATE(NgayDat) AS Ngay,
             COALESCE(SUM(CASE WHEN TrangThai = 'Đã giao' THEN TongTien ELSE 0 END), 0) AS DoanhThu,
             COALESCE(SUM(CASE WHEN TrangThai <> 'Đã hủy' THEN 1 ELSE 0 END), 0) AS SoDonHang
         FROM DonHang
-        WHERE NgayDat >= :tuNgay
-        GROUP BY YEAR(NgayDat), MONTH(NgayDat)
-        ORDER BY YEAR(NgayDat), MONTH(NgayDat)
+        WHERE NgayDat >= :tuNgay AND NgayDat < :denNgay
+        GROUP BY DATE(NgayDat)
+        ORDER BY DATE(NgayDat)
     ");
-    $stmtTheoThang->execute([':tuNgay' => $tuNgay]);
-    foreach ($stmtTheoThang->fetchAll(PDO::FETCH_ASSOC) as $dong) {
-        $duLieuTheoThang[$dong['Ky']] = $dong;
+    $stmtTheoNgay->execute([':tuNgay' => $tuNgay, ':denNgay' => $denNgay]);
+    foreach ($stmtTheoNgay->fetchAll(PDO::FETCH_ASSOC) as $dong) {
+        $duLieuTheoNgay[$dong['Ngay']] = $dong;
     }
 
     $stmtSanPham = $conn->prepare("
@@ -65,34 +86,34 @@ try {
         FROM ChiTietDonHang CT
         INNER JOIN DonHang DH ON DH.MaDH = CT.MaDH
         INNER JOIN SanPham SP ON SP.MaSP = CT.MaSP
-        WHERE DH.NgayDat >= :tuNgay
+        WHERE DH.NgayDat >= :tuNgay AND DH.NgayDat < :denNgay
           AND DH.TrangThai <> 'Đã hủy'
         GROUP BY SP.MaSP, SP.TenSP
         ORDER BY SoLuongBan DESC, SP.TenSP ASC
         LIMIT 5
     ");
-    $stmtSanPham->execute([':tuNgay' => $tuNgay]);
+    $stmtSanPham->execute([':tuNgay' => $tuNgay, ':denNgay' => $denNgay]);
     $sanPhamBanChay = $stmtSanPham->fetchAll(PDO::FETCH_ASSOC);
 } catch (PDOException $e) {
     error_log($e->getMessage());
     $loi = 'Không thể tải thống kê. Vui lòng thử lại sau.';
 }
 
-$cacThang = [];
-$thangHienTai = new DateTimeImmutable('first day of this month');
-for ($i = $soThang - 1; $i >= 0; $i--) {
-    $thang = $thangHienTai->modify('-' . $i . ' months');
-    $khoaThang = $thang->format('Y-m');
-    $cacThang[] = $duLieuTheoThang[$khoaThang] ?? [
-        'Ky' => $khoaThang,
+$ngayDauThang = new DateTimeImmutable(sprintf('%04d-%02d-01', $nam, $thang));
+$cacNgay = [];
+for ($i = 0, $soNgayTrongThang = (int)$ngayDauThang->format('t'); $i < $soNgayTrongThang; $i++) {
+    $ngay = $ngayDauThang->modify('+' . $i . ' days');
+    $khoaNgay = $ngay->format('Y-m-d');
+    $cacNgay[] = $duLieuTheoNgay[$khoaNgay] ?? [
+        'Ngay' => $khoaNgay,
         'DoanhThu' => 0,
         'SoDonHang' => 0
     ];
 }
 
 $doanhThuCaoNhat = 0;
-foreach ($cacThang as $thang) {
-    $doanhThuCaoNhat = max($doanhThuCaoNhat, (float)$thang['DoanhThu']);
+foreach ($cacNgay as $ngay) {
+    $doanhThuCaoNhat = max($doanhThuCaoNhat, (float)$ngay['DoanhThu']);
 }
 
 function e($value) {
@@ -153,56 +174,70 @@ function e($value) {
         <?php endif; ?>
 
         <form class="period-filter" method="GET" action="thongke.php">
-            <label for="thang">Thời gian thống kê</label>
-            <select id="thang" name="thang">
-                <?php foreach ($khoangThangHopLe as $luaChon): ?>
-                    <option value="<?= $luaChon ?>" <?= $soThang === $luaChon ? 'selected' : '' ?>>
-                        <?= $luaChon ?> tháng gần nhất
-                    </option>
-                <?php endforeach; ?>
-            </select>
+            <div class="period-control">
+                <label for="thang">Tháng thống kê</label>
+                <select id="thang" name="thang">
+                    <?php for ($luaChon = 1; $luaChon <= 12; $luaChon++): ?>
+                        <option value="<?= $luaChon ?>" <?= $thang === $luaChon ? 'selected' : '' ?>>
+                            Tháng <?= $luaChon ?>
+                        </option>
+                    <?php endfor; ?>
+                </select>
+            </div>
+            <div class="period-control">
+                <label for="nam">Năm thống kê</label>
+                <select id="nam" name="nam">
+                    <?php foreach ($cacNam as $luaChon): ?>
+                        <option value="<?= $luaChon ?>" <?= $nam === $luaChon ? 'selected' : '' ?>>
+                            <?= $luaChon ?>
+                        </option>
+                    <?php endforeach; ?>
+                </select>
+            </div>
             <button type="submit">Áp dụng</button>
         </form>
 
-        <section class="stats-cards" aria-label="Tổng quan trong kỳ">
+        <section class="stats-cards" aria-label="Tổng quan tháng <?= $thang ?>/<?= $nam ?>">
             <article class="stats-card">
                 <span>Doanh thu đã giao</span>
                 <strong><?= number_format($thongKe['doanhThu'], 0, ',', '.') ?> đ</strong>
-                <small>Chỉ tính các đơn hàng đã giao</small>
+                <small>Tháng <?= $thang ?>/<?= $nam ?></small>
             </article>
             <article class="stats-card">
                 <span>Đơn hàng hợp lệ</span>
                 <strong><?= number_format($thongKe['soDonHang']) ?></strong>
-                <small>Không bao gồm đơn đã hủy</small>
+                <small>Không bao gồm đơn đã hủy trong tháng</small>
             </article>
             <article class="stats-card">
                 <span>Sản phẩm đã bán</span>
                 <strong><?= number_format($thongKe['soSanPham']) ?></strong>
-                <small>Từ các đơn chưa bị hủy</small>
+                <small>Từ các đơn chưa bị hủy trong tháng</small>
             </article>
         </section>
 
         <section class="stats-panel">
             <div class="stats-panel-heading">
                 <div>
-                    <h2>Doanh thu và đơn hàng theo tháng</h2>
-                    <p>Doanh thu tính theo đơn đã giao; số đơn không tính đơn đã hủy.</p>
+                    <h2>Doanh thu và đơn hàng theo ngày</h2>
+                    <p>Tháng <?= $thang ?>/<?= $nam ?> · Doanh thu theo đơn đã giao; số đơn nằm dưới mỗi cột.</p>
                 </div>
             </div>
-            <div class="monthly-list">
-                <?php foreach ($cacThang as $thang):
-                    $doanhThu = (float)$thang['DoanhThu'];
+            <div class="daily-list" style="grid-template-columns: repeat(<?= count($cacNgay) ?>, minmax(22px, 1fr));">
+                <?php foreach ($cacNgay as $ngay):
+                    $doanhThu = (float)$ngay['DoanhThu'];
                     $chieuCao = $doanhThuCaoNhat > 0
                         ? max(4, (int)round($doanhThu / $doanhThuCaoNhat * 100))
                         : 4;
                 ?>
-                    <div class="monthly-row">
-                        <strong class="month-label"><?= e(date('m/Y', strtotime($thang['Ky'] . '-01'))) ?></strong>
-                        <div class="revenue-track" role="img" aria-label="Doanh thu <?= number_format($doanhThu, 0, ',', '.') ?> đồng">
-                            <span class="revenue-bar" style="width: <?= $chieuCao ?>%"></span>
+                    <div class="daily-row">
+                        <strong class="day-label"><?= e(date('d', strtotime($ngay['Ngay']))) ?></strong>
+                        <div class="revenue-track"
+                             role="img"
+                             aria-label="Ngày <?= e(date('d/m/Y', strtotime($ngay['Ngay']))) ?>: doanh thu <?= number_format($doanhThu, 0, ',', '.') ?> đồng, <?= (int)$ngay['SoDonHang'] ?> đơn"
+                             title="Doanh thu: <?= number_format($doanhThu, 0, ',', '.') ?> đ; <?= (int)$ngay['SoDonHang'] ?> đơn">
+                            <span class="revenue-bar" style="height: <?= $chieuCao ?>%"></span>
                         </div>
-                        <span class="month-revenue"><?= number_format($doanhThu, 0, ',', '.') ?> đ</span>
-                        <span class="month-orders"><?= (int)$thang['SoDonHang'] ?> đơn</span>
+                        <span class="day-orders"><?= (int)$ngay['SoDonHang'] ?></span>
                     </div>
                 <?php endforeach; ?>
             </div>
@@ -212,7 +247,7 @@ function e($value) {
             <div class="stats-panel-heading">
                 <div>
                     <h2>Top 5 sản phẩm bán chạy</h2>
-                    <p>Xếp theo số lượng trong các đơn chưa bị hủy.</p>
+                    <p>Tháng <?= $thang ?>/<?= $nam ?> · Xếp theo số lượng trong các đơn chưa bị hủy.</p>
                 </div>
             </div>
             <div class="table-responsive">
@@ -230,7 +265,7 @@ function e($value) {
                                 </tr>
                             <?php endforeach; ?>
                         <?php else: ?>
-                            <tr><td colspan="3" class="empty">Chưa có dữ liệu bán hàng trong khoảng thời gian này.</td></tr>
+                            <tr><td colspan="3" class="empty">Chưa có dữ liệu bán hàng trong tháng <?= $thang ?>/<?= $nam ?>.</td></tr>
                         <?php endif; ?>
                     </tbody>
                 </table>
