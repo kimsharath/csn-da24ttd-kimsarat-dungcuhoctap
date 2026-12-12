@@ -30,8 +30,8 @@ $danhmuc = $stmtDM->fetchAll(PDO::FETCH_ASSOC);
         <p>Dụng cụ học tập - Chắp cánh tri thức</p>
     </div>
 
-    <form action="index.php" method="get" class="search">
-        <input type="text" name="timkiem"
+    <form action="website/sanpham.php" method="get" class="search" role="search">
+        <input type="search" name="q"
                placeholder="Tìm dụng cụ học tập...">
         <button type="submit">Tìm</button>
     </form>
@@ -142,9 +142,9 @@ $danhmuc = $stmtDM->fetchAll(PDO::FETCH_ASSOC);
     </div>
 
     <div>
-        <h3>Hỗ trợ khách hàng</h3>
-        <p>Hướng dẫn mua hàng</p>
-        <p>Chính sách đổi trả</p>
+        <h3>Zalo và Facebook</h3>
+        <p><a href="https://zalo.me/0358564323" target="_blank" rel="noopener noreferrer">Zalo: 0358564323</a></p>
+        <p><a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">Facebook: saratkim</a></p>
     </div>
 
     <p class="copyright">

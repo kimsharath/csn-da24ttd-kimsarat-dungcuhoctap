@@ -218,6 +218,15 @@ body {
     color: #cbd5e1;
 }
 
+.footer a {
+    color: #cbd5e1;
+    text-decoration: none;
+}
+
+.footer a:hover {
+    color: #ffffff;
+}
+
 /* RESPONSIVE */
 @media (max-width: 768px) {
     .checkout-box {

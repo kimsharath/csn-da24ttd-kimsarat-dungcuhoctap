@@ -198,7 +198,13 @@ $sql = "
 ";
 
 if ($tuKhoa !== '') {
-    $sql .= " WHERE DM.TenDM LIKE :tukhoa";
+    $tuKhoaTim = mb_strtolower(trim(preg_replace('/\s+/', ' ', $tuKhoa)), 'UTF-8');
+    $tuKhoaTim = str_replace(
+        ['ba lo', 'ba-lô', 'balô'],
+        ['balo', 'balo', 'balo'],
+        $tuKhoaTim
+    );
+    $sql .= " WHERE LOWER(DM.TenDM) LIKE :tukhoa";
 }
 
 $sql .= " ORDER BY DM.MaDM DESC";
@@ -206,8 +212,14 @@ $sql .= " ORDER BY DM.MaDM DESC";
 $stmtDM = $conn->prepare($sql);
 
 if ($tuKhoa !== '') {
+    $tuKhoaTim = mb_strtolower(trim(preg_replace('/\s+/', ' ', $tuKhoa)), 'UTF-8');
+    $tuKhoaTim = str_replace(
+        ['ba lo', 'ba-lô', 'balô'],
+        ['balo', 'balo', 'balo'],
+        $tuKhoaTim
+    );
     $stmtDM->execute([
-        ':tukhoa' => '%' . $tuKhoa . '%'
+        ':tukhoa' => '%' . $tuKhoaTim . '%'
     ]);
 } else {
     $stmtDM->execute();

@@ -94,8 +94,19 @@ try {
     $params = [];
 
     if ($tuKhoa !== '') {
-        $sql .= " AND SP.TenSP LIKE :tukhoa";
-        $params[':tukhoa'] = '%' . $tuKhoa . '%';
+        $tuKhoaTim = mb_strtolower(trim(preg_replace('/\s+/', ' ', $tuKhoa)), 'UTF-8');
+        $tuKhoaTim = str_replace(
+            ['ba lo', 'ba-lô', 'ba lo ', 'balô'],
+            ['balo', 'balo', 'balo', 'balo'],
+            $tuKhoaTim
+        );
+
+        $sql .= " AND (
+            LOWER(SP.TenSP) LIKE :tukhoa
+            OR LOWER(DM.TenDM) LIKE :tukhoadm
+        )";
+        $params[':tukhoa'] = '%' . $tuKhoaTim . '%';
+        $params[':tukhoadm'] = '%' . $tuKhoaTim . '%';
     }
     if ($maDM > 0) {
         $sql .= " AND SP.MaDM = :madm";
@@ -437,11 +448,20 @@ $coBoLoc = ($tuKhoa !== '' || $maDM > 0 || $conHang);
         </div>
 
         <div>
-            <h3>Hỗ trợ</h3>
+            <h3>Zalo và Facebook</h3>
             <ul>
-                <li><a href="#">Chính sách mua hàng</a></li>
-                <li><a href="#">Chính sách đổi trả</a></li>
-                <li><a href="#">Hướng dẫn mua hàng</a></li>
+                <li>
+                    <a href="https://zalo.me/0358564323" target="_blank" rel="noopener noreferrer">
+                        <span class="social-logo social-zalo" aria-hidden="true">Z</span>
+                        Zalo: 0358564323
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">
+                        <span class="social-logo social-facebook" aria-hidden="true">f</span>
+                        Facebook: saratkim
+                    </a>
+                </li>
             </ul>
         </div>
     </div>

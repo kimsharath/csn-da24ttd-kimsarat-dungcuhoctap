@@ -466,6 +466,8 @@ foreach ($dsGioHang as $item) {
 </main>
 
 <footer class="footer">
+    <p>Zalo: <a href="https://zalo.me/0358564323" target="_blank" rel="noopener noreferrer">0358564323</a></p>
+    <p>Facebook: <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">saratkim</a></p>
     <p>© <?= date('Y') ?> StudyStore - Cửa hàng dụng cụ học tập</p>
 </footer>
 

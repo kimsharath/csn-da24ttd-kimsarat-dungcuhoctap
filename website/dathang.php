@@ -394,6 +394,8 @@ if ($phuongThuc === 'Chuyển khoản') {
 <footer class="footer">
     <h3>StudyStore</h3>
     <p>Cửa hàng dụng cụ học tập dành cho mọi người.</p>
+    <p>Zalo: <a href="https://zalo.me/0358564323" target="_blank" rel="noopener noreferrer">0358564323</a></p>
+    <p>Facebook: <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">saratkim</a></p>
     <p>© 2026 StudyStore - Đồ án cơ sở ngành</p>
 </footer>
 

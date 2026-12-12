@@ -243,9 +243,9 @@ if (!empty($_SESSION['MaKH'])) {
         </div>
 
         <div class="footer-col">
-            <h4>Hỗ trợ khách hàng</h4>
-            <p>Chính sách mua hàng</p>
-            <p>Chính sách đổi trả</p>
+            <h4>Zalo và Facebook</h4>
+            <p><a href="https://zalo.me/0358564323" target="_blank" rel="noopener noreferrer">Zalo: 0358564323</a></p>
+            <p><a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">Facebook: saratkim</a></p>
         </div>
 
     </div>

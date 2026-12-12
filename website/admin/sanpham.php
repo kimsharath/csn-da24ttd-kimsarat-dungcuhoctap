@@ -359,7 +359,13 @@ $sqlSP = "
 ";
 
 if ($tuKhoa !== '') {
-    $sqlSP .= " WHERE SP.TenSP LIKE :tukhoa";
+    $tuKhoaTim = mb_strtolower(trim(preg_replace('/\s+/', ' ', $tuKhoa)), 'UTF-8');
+    $tuKhoaTim = str_replace(
+        ['ba lo', 'ba-lô', 'balô'],
+        ['balo', 'balo', 'balo'],
+        $tuKhoaTim
+    );
+    $sqlSP .= " WHERE (LOWER(SP.TenSP) LIKE :tukhoa OR LOWER(DM.TenDM) LIKE :tukhoadm)";
 }
 
 $sqlSP .= " ORDER BY SP.MaSP DESC";
@@ -367,8 +373,15 @@ $sqlSP .= " ORDER BY SP.MaSP DESC";
 $stmtSP = $conn->prepare($sqlSP);
 
 if ($tuKhoa !== '') {
+    $tuKhoaTim = mb_strtolower(trim(preg_replace('/\s+/', ' ', $tuKhoa)), 'UTF-8');
+    $tuKhoaTim = str_replace(
+        ['ba lo', 'ba-lô', 'balô'],
+        ['balo', 'balo', 'balo'],
+        $tuKhoaTim
+    );
     $stmtSP->execute([
-        ':tukhoa' => '%' . $tuKhoa . '%'
+        ':tukhoa' => '%' . $tuKhoaTim . '%',
+        ':tukhoadm' => '%' . $tuKhoaTim . '%'
     ]);
 } else {
     $stmtSP->execute();

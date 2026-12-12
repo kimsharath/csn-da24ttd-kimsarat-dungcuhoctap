@@ -279,6 +279,15 @@ body {
     margin-bottom: 10px;
 }
 
+.footer-col a {
+    color: #c7dfd9;
+    text-decoration: none;
+}
+
+.footer-col a:hover {
+    color: #a9d8cd;
+}
+
 .footer-bottom {
     background-color: #0d302d;
     text-align: center;
